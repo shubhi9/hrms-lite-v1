@@ -11,19 +11,15 @@ const DEPARTMENTS = [
 ];
 
 export default function Employees() {
-  const [employees, setEmployees]   = useState([]);
-  const [loading, setLoading]       = useState(true);
-  const [error, setError]           = useState("");
-  const [success, setSuccess]       = useState("");
-  const [search, setSearch]         = useState("");
-
-  // Add modal
-  const [showAdd, setShowAdd]       = useState(false);
-  const [form, setForm]             = useState({ employee_id: "", full_name: "", email: "", department: "" });
-  const [formError, setFormError]   = useState("");
-  const [saving, setSaving]         = useState(false);
-
-  // Delete dialog
+  const [employees, setEmployees]       = useState([]);
+  const [loading, setLoading]           = useState(true);
+  const [error, setError]               = useState("");
+  const [success, setSuccess]           = useState("");
+  const [search, setSearch]             = useState("");
+  const [showAdd, setShowAdd]           = useState(false);
+  const [form, setForm]                 = useState({ employee_id: "", full_name: "", email: "", department: "" });
+  const [formError, setFormError]       = useState("");
+  const [saving, setSaving]             = useState(false);
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [deleting, setDeleting]         = useState(false);
 
@@ -37,12 +33,11 @@ export default function Employees() {
 
   useEffect(load, []);
 
-  const filtered = employees.filter(
-    (e) =>
-      e.full_name.toLowerCase().includes(search.toLowerCase()) ||
-      e.email.toLowerCase().includes(search.toLowerCase()) ||
-      e.department.toLowerCase().includes(search.toLowerCase()) ||
-      e.employee_id.toLowerCase().includes(search.toLowerCase())
+  const filtered = employees.filter((e) =>
+    e.full_name.toLowerCase().includes(search.toLowerCase()) ||
+    e.email.toLowerCase().includes(search.toLowerCase()) ||
+    e.department.toLowerCase().includes(search.toLowerCase()) ||
+    e.employee_id.toLowerCase().includes(search.toLowerCase())
   );
 
   const handleAdd = async (e) => {
@@ -81,8 +76,8 @@ export default function Employees() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold font-display text-white">Employees</h1>
-          <p className="text-slate-400 text-sm mt-0.5">
+          <h1 className="text-2xl font-bold text-gray-900">Employees</h1>
+          <p className="text-gray-400 text-sm mt-0.5">
             {loading ? "Loading…" : `${employees.length} total employee${employees.length !== 1 ? "s" : ""}`}
           </p>
         </div>
@@ -96,7 +91,7 @@ export default function Employees() {
 
       {/* Search */}
       <div className="relative">
-        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 text-sm">🔍</span>
+        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm">🔍</span>
         <input
           className="input pl-10"
           placeholder="Search by name, ID, email or department…"
@@ -109,9 +104,9 @@ export default function Employees() {
       <div className="card overflow-hidden">
         <table className="w-full">
           <thead>
-            <tr className="border-b border-slate-700/40">
+            <tr className="border-b border-gray-100 bg-gray-50">
               {["Employee", "ID", "Department", "Email", "Actions"].map((h) => (
-                <th key={h} className="text-left px-6 py-3.5 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                <th key={h} className="text-left px-6 py-3.5 text-xs font-semibold text-gray-500 uppercase tracking-wider">
                   {h}
                 </th>
               ))}
@@ -132,39 +127,33 @@ export default function Employees() {
               </tr>
             ) : (
               filtered.map((emp, i) => (
-                <tr
-                  key={emp.employee_id}
-                  className="border-b border-slate-700/20 hover:bg-slate-800/30 transition-colors animate-fade-up"
-                  style={{ animationDelay: `${i * 40}ms` }}
-                >
+                <tr key={emp.employee_id}
+                  className="border-b border-gray-100 hover:bg-gray-50 transition-colors animate-fade-up"
+                  style={{ animationDelay: `${i * 40}ms` }}>
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-full bg-gradient-to-br from-indigo-500/25 to-violet-500/25
-                                      border border-indigo-500/20 flex items-center justify-center text-sm
-                                      font-bold text-indigo-300 font-display shrink-0">
+                      <div className="w-9 h-9 rounded-full bg-gray-100 border border-gray-200
+                                      flex items-center justify-center text-sm font-bold text-gray-600 shrink-0">
                         {emp.full_name.charAt(0).toUpperCase()}
                       </div>
-                      <p className="text-sm font-semibold text-slate-200 whitespace-nowrap">{emp.full_name}</p>
+                      <p className="text-sm font-semibold text-gray-800 whitespace-nowrap">{emp.full_name}</p>
                     </div>
                   </td>
                   <td className="px-6 py-4">
-                    <span className="font-mono text-xs bg-slate-800 text-slate-400 px-2 py-1 rounded-md">
+                    <span className="font-mono text-xs bg-gray-100 text-gray-500 px-2 py-1 rounded-md">
                       {emp.employee_id}
                     </span>
                   </td>
                   <td className="px-6 py-4">
-                    <span className="text-sm text-slate-300 bg-slate-800/60 px-2.5 py-0.5 rounded-lg">
+                    <span className="text-sm text-gray-600 bg-gray-100 px-2.5 py-0.5 rounded-lg">
                       {emp.department}
                     </span>
                   </td>
                   <td className="px-6 py-4">
-                    <span className="text-sm text-slate-400">{emp.email}</span>
+                    <span className="text-sm text-gray-500">{emp.email}</span>
                   </td>
                   <td className="px-6 py-4">
-                    <button
-                      className="btn-danger"
-                      onClick={() => setDeleteTarget(emp)}
-                    >
+                    <button className="btn-danger" onClick={() => setDeleteTarget(emp)}>
                       🗑 Delete
                     </button>
                   </td>
@@ -179,63 +168,34 @@ export default function Employees() {
       <Modal open={showAdd} title="Add New Employee" onClose={() => { setShowAdd(false); setFormError(""); }}>
         <form onSubmit={handleAdd} className="space-y-4">
           <ErrorBanner message={formError} onDismiss={() => setFormError("")} />
-
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="label">Employee ID *</label>
-              <input
-                className="input"
-                placeholder="e.g. EMP001"
-                value={form.employee_id}
-                onChange={(e) => setForm({ ...form, employee_id: e.target.value })}
-                required
-              />
+              <input className="input" placeholder="e.g. EMP001"
+                value={form.employee_id} onChange={(e) => setForm({ ...form, employee_id: e.target.value })} required />
             </div>
             <div>
               <label className="label">Full Name *</label>
-              <input
-                className="input"
-                placeholder="e.g. Priya Sharma"
-                value={form.full_name}
-                onChange={(e) => setForm({ ...form, full_name: e.target.value })}
-                required
-              />
+              <input className="input" placeholder="e.g. Priya Sharma"
+                value={form.full_name} onChange={(e) => setForm({ ...form, full_name: e.target.value })} required />
             </div>
           </div>
-
           <div>
             <label className="label">Email Address *</label>
-            <input
-              className="input"
-              type="email"
-              placeholder="e.g. priya@company.com"
-              value={form.email}
-              onChange={(e) => setForm({ ...form, email: e.target.value })}
-              required
-            />
+            <input className="input" type="email" placeholder="e.g. priya@company.com"
+              value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required />
           </div>
-
           <div>
             <label className="label">Department *</label>
-            <select
-              className="input"
-              value={form.department}
-              onChange={(e) => setForm({ ...form, department: e.target.value })}
-              required
-            >
+            <select className="input" value={form.department}
+              onChange={(e) => setForm({ ...form, department: e.target.value })} required>
               <option value="">Select department…</option>
-              {DEPARTMENTS.map((d) => (
-                <option key={d} value={d}>{d}</option>
-              ))}
+              {DEPARTMENTS.map((d) => <option key={d} value={d}>{d}</option>)}
             </select>
           </div>
-
           <div className="flex gap-3 justify-end pt-2">
-            <button
-              type="button"
-              className="btn-secondary"
-              onClick={() => { setShowAdd(false); setFormError(""); }}
-            >
+            <button type="button" className="btn-secondary"
+              onClick={() => { setShowAdd(false); setFormError(""); }}>
               Cancel
             </button>
             <button type="submit" className="btn-primary flex items-center gap-2" disabled={saving}>
@@ -250,7 +210,7 @@ export default function Employees() {
       <ConfirmDialog
         open={!!deleteTarget}
         title="Delete Employee"
-        message={`Are you sure you want to delete "${deleteTarget?.full_name}"? This will also remove all their attendance records. This action cannot be undone.`}
+        message={`Are you sure you want to delete "${deleteTarget?.full_name}"? This will also remove all their attendance records.`}
         onConfirm={handleDelete}
         onCancel={() => setDeleteTarget(null)}
         loading={deleting}

@@ -8,69 +8,70 @@
   }
 
   body {
-    font-family: "DM Sans", sans-serif;
-    background-color: #0b1120;
-    color: #e2e8f0;
+    font-family: "Inter", sans-serif;
+    background-color: #f5f6fa;
+    color: #1a1d23;
     -webkit-font-smoothing: antialiased;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: "Sora", sans-serif;
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
   }
 }
 
 @layer components {
   .card {
-    @apply bg-slate-800/60 border border-slate-700/50 rounded-2xl backdrop-blur-sm;
+    @apply bg-white border border-gray-200 rounded-2xl shadow-sm;
   }
 
   .btn-primary {
-    @apply bg-indigo-500 hover:bg-indigo-400 text-white font-semibold px-5 py-2.5 rounded-xl
+    @apply bg-gray-900 hover:bg-gray-700 text-white font-semibold px-5 py-2.5 rounded-xl
            transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed
-           text-sm shadow-lg shadow-indigo-500/20;
+           text-sm shadow-sm;
   }
 
   .btn-secondary {
-    @apply bg-slate-700 hover:bg-slate-600 text-slate-200 font-medium px-5 py-2.5 rounded-xl
-           transition-all duration-200 active:scale-95 text-sm border border-slate-600;
+    @apply bg-white hover:bg-gray-50 text-gray-700 font-medium px-5 py-2.5 rounded-xl
+           transition-all duration-200 active:scale-95 text-sm border border-gray-300 shadow-sm;
   }
 
   .btn-danger {
-    @apply bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/20
-           hover:border-red-400/40 font-medium px-3 py-1.5 rounded-lg transition-all duration-200
+    @apply bg-red-50 hover:bg-red-100 text-red-600 border border-red-200
+           font-medium px-3 py-1.5 rounded-lg transition-all duration-200
            active:scale-95 text-sm;
   }
 
   .input {
-    @apply w-full bg-slate-900/70 border border-slate-700 rounded-xl px-4 py-2.5 text-slate-200
-           placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50
-           focus:border-indigo-500/50 transition-all duration-200;
+    @apply w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-gray-800
+           placeholder-gray-400 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900/20
+           focus:border-gray-900 transition-all duration-200 shadow-sm;
   }
 
   .label {
-    @apply block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5;
+    @apply block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5;
   }
 
   .badge-present {
     @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold
-           bg-emerald-500/15 text-emerald-400 border border-emerald-500/20;
+           bg-emerald-50 text-emerald-700 border border-emerald-200;
   }
 
   .badge-absent {
     @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold
-           bg-red-500/15 text-red-400 border border-red-500/20;
+           bg-red-50 text-red-600 border border-red-200;
   }
 }
 
 /* Scrollbar */
-::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #334155; border-radius: 99px; }
-::-webkit-scrollbar-thumb:hover { background: #475569; }
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
 
 /* Animations */
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(12px); }
+  from { opacity: 0; transform: translateY(10px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
@@ -80,11 +81,11 @@
 }
 
 .animate-fade-up {
-  animation: fadeUp 0.35s ease forwards;
+  animation: fadeUp 0.3s ease forwards;
 }
 
 .skeleton {
-  background: linear-gradient(90deg, #1e293b 25%, #273548 50%, #1e293b 75%);
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
   border-radius: 0.5rem;
