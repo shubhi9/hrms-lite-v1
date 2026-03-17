@@ -1,14 +1,14 @@
 # HRMS Lite 🚀
 
-A lightweight Human Resource Management System for managing employees and tracking daily attendance.
+A lightweight Human Resource Management System for managing employees and tracking daily attendance. Built with a clean, minimal UI.
 
 ## Live Demo
 
-| Service  | URL                                   |
-| -------- | ------------------------------------- |
-| Frontend | `https://hrms-liart-xi.vercel.app`    |
-| Backend  | `https://hrms-esg8.onrender.com`      |
-| API Docs | `https://hrms-esg8.onrender.com/docs` |
+| Service  | URL                                           |
+| -------- | --------------------------------------------- |
+| Frontend | `https://hrms-lite-v1.vercel.app`             |
+| Backend  | `https://hrms-lite-v1-n0uw.onrender.com`      |
+| API Docs | `https://hrms-lite-v1-n0uw.onrender.com/docs` |
 
 ---
 
@@ -62,8 +62,9 @@ A lightweight Human Resource Management System for managing employees and tracki
 cd backend
 
 # Create virtual environment
-python -m venv venv
-source venv/bin/activate        # Windows: venv\Scripts\activate
+py -3.11 -m venv venv
+venv\Scripts\activate        # Windows
+source venv/bin/activate     # Mac/Linux
 
 # Install dependencies
 pip install -r requirements.txt
@@ -96,31 +97,6 @@ npm run dev
 ```
 
 Frontend will be at: http://localhost:5173
-
----
-
-## Deployment
-
-### Backend → Render
-
-1. Push your code to GitHub
-2. Go to [render.com](https://render.com) → **New Web Service**
-3. Connect your repository
-4. Set the root directory to `backend`
-5. Configure:
-   - **Build Command:** `pip install -r requirements.txt`
-   - **Start Command:** `uvicorn main:app --host 0.0.0.0 --port $PORT`
-6. Create a **PostgreSQL** database on Render
-7. Add environment variable: `DATABASE_URL` → _(copy from your Render PostgreSQL)_
-8. Deploy
-
-### Frontend → Vercel
-
-1. Go to [vercel.com](https://vercel.com) → **New Project**
-2. Import your repository
-3. Set root directory to `frontend`
-4. Add environment variable: `VITE_API_URL` → `https://your-render-service.onrender.com`
-5. Deploy
 
 ---
 
@@ -191,4 +167,3 @@ hrms-lite/
 - SQLite is used for local development; PostgreSQL for production
 - Employee IDs are admin-assigned strings (e.g. `EMP001`)
 - Attendance can only be marked once per employee per day (duplicate is rejected)
-- Leave management, payroll, and other advanced HR features are out of scope
